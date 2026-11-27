@@ -1,0 +1,151 @@
+/* ============================= */
+/* لینک کارت */
+/* ============================= */
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* ============================= */
+/* پیش‌نمایش عکس */
+/* ============================= */
+.image-preview-wrap {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.image-preview {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 10px;
+    border: 2px solid #ecf0f1;
+}
+
+/* ============================= */
+/* دکمه حذف */
+/* ============================= */
+.btn-danger {
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+/* ============================= */
+/* صفحه جزئیات */
+/* ============================= */
+.property-page {
+    padding: 40px 20px;
+}
+
+.property-detail {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.property-detail-img-wrap {
+    position: relative;
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+    background: #ecf0f1;
+}
+
+.property-detail-img {
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.property-detail-body {
+    padding: 30px;
+}
+
+.property-detail-body h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.property-detail-city {
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.property-detail-price {
+    color: #27ae60;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.property-specs {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: #f5f6fa;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.spec {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: #2c3e50;
+}
+
+.spec i {
+    color: #2980b9;
+    font-size: 18px;
+}
+
+.property-desc,
+.property-owner {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.property-desc h3,
+.property-owner h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #2c3e50;
+}
+
+.property-desc p,
+.property-owner p {
+    line-height: 1.8;
+    color: #555;
+}
+
+.property-owner-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .property-detail-body { padding: 20px; }
+    .property-detail-body h1 { font-size: 22px; }
+    .property-detail-price { font-size: 18px; }
+    .property-specs { flex-direction: column; gap: 12px; }
+}

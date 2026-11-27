@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>املاک من | خرید و فروش و اجاره</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>املاک من</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">خانه</a>
+                <a href="#properties">املاک</a>
+                <a href="#">تماس با ما</a>
+            </nav>
+            <div class="header-actions">
+                <span id="userInfo" class="user-info hidden"></span>
+                <button class="btn-primary" onclick="openAuthModal()">
+                    <i class="fas fa-plus"></i> ثبت آگهی
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>خانه رویایی خود را پیدا کنید</h1>
+            <p>هزاران ملک برای خرید و اجاره در سراسر کشور</p>
+            <div class="search-box">
+                <select id="searchType">
+                    <option value="all">همه</option>
+                    <option value="buy">خرید</option>
+                    <option value="rent">اجاره</option>
+                </select>
+                <select id="searchCity">
+                    <option value="">همه شهرها</option>
+                    <option value="تهران">تهران</option>
+                    <option value="اصفهان">اصفهان</option>
+                    <option value="شیراز">شیراز</option>
+                    <option value="مشهد">مشهد</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="جستجو بر اساس عنوان...">
+                <button class="btn-primary" onclick="filterProperties()">
+                    <i class="fas fa-search"></i> جستجو
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="properties" id="properties">
+        <div class="container">
+            <h2>آخرین آگهی‌ها</h2>
+            <div class="grid" id="propertyGrid">
+                <p style="text-align:center; grid-column: 1/-1; padding: 40px;">در حال بارگذاری...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© ۱۴۰۳ املاک من - تمامی حقوق محفوظ است</p>
+        </div>
+    </footer>
+
+    <!-- مودال احراز هویت -->
+    <div class="modal-overlay hidden" id="authModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <i class="fas fa-user-circle modal-icon"></i>
+                <h2>ورود / ثبت‌نام</h2>
+                <p>برای ادامه شماره یا ایمیل خود را وارد کنید</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabPhone" onclick="switchAuthTab('phone')">
+                    <i class="fas fa-mobile-alt"></i> موبایل
+                </button>
+                <button class="auth-tab" id="tabEmail" onclick="switchAuthTab('email')">
+                    <i class="fas fa-envelope"></i> ایمیل
+                </button>
+            </div>
+            <div class="auth-form" id="phoneForm">
+                <label>شماره موبایل</label>
+                <input type="tel" id="phoneInput" placeholder="09123456789" maxlength="11">
+                <p class="error-msg hidden" id="phoneError">شماره معتبر نیست</p>
+            </div>
+            <div class="auth-form hidden" id="emailForm">
+                <label>ایمیل</label>
+                <input type="email" id="emailInput" placeholder="example@email.com">
+                <p class="error-msg hidden" id="emailError">ایمیل معتبر نیست</p>
+            </div>
+            <button class="btn-primary btn-full" onclick="verifyContact()">
+                <i class="fas fa-check"></i> تایید و ادامه
+            </button>
+        </div>
+    </div>
+
+    <!-- مودال ثبت/ویرایش آگهی -->
+    <div class="modal-overlay hidden" id="submitModal">
+        <div class="modal modal-large">
+            <button class="modal-close" onclick="closeSubmitModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <i class="fas fa-home modal-icon"></i>
+                <h2 id="submitModalTitle">ثبت آگهی جدید</h2>
+                <p>اطلاعات ملک را وارد کنید</p>
+            </div>
+            <form id="propertyForm" onsubmit="submitProperty(event)">
+                <input type="hidden" id="editingId" value="">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>عنوان *</label>
+                        <input type="text" id="pTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع *</label>
+                        <select id="pType" required>
+                            <option value="buy">فروش</option>
+                            <option value="rent">اجاره</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>شهر *</label>
+                        <select id="pCity" required>
+                            <option value="تهران">تهران</option>
+                            <option value="اصفهان">اصفهان</option>
+                            <option value="شیراز">شیراز</option>
+                            <option value="مشهد">مشهد</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>قیمت *</label>
+                        <input type="text" id="pPrice" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>تعداد خواب *</label>
+                        <input type="number" id="pRooms" min="0" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label>متراژ *</label>
+                        <input type="number" id="pArea" min="1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>عکس ملک</label>
+                    <input type="file" id="pImageFile" accept="image/*" onchange="handleImageUpload(event)">
+                    <small class="hint">حداکثر ۲ مگابایت - JPG/PNG</small>
+                    <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+                        <img id="imagePreview" class="image-preview" alt="پیش‌نمایش">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>توضیحات</label>
+                    <textarea id="pDesc" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeSubmitModal()">انصراف</button>
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <i class="fas fa-check"></i> ثبت
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/submit.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
